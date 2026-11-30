@@ -17,6 +17,24 @@ public class Pozycja {
     }
 
 
+
+    public void przemiesc(double dt, double v, Pozycja cel) {
+        double dx = cel.x - this.x;
+        double dy = cel.y - this.y;
+        double odleglosc = Math.sqrt(dx * dx + dy * dy);
+        double krok = v * dt;
+
+        if (odleglosc <= krok) {
+            this.x = cel.x;
+            this.y = cel.y;
+        } else {
+
+            this.x += dx / odleglosc * krok;
+            this.y += dy / odleglosc * krok;
+        }
+    }
+
+
     public String getPozycja() {
         return "X: " + x + ", Y: " + y;
     }
