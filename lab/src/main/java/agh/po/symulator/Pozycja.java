@@ -1,41 +1,53 @@
 package agh.po.symulator;
 
+
 public class Pozycja {
     private double x;
     private double y;
 
+
+    public Pozycja() {
+        this.x = 0;
+        this.y = 0;
+    }
 
     public Pozycja(double x, double y) {
         this.x = x;
         this.y = y;
     }
 
-
-    public void aktualizujPozycję(double deltaX, double deltaY) {
-        this.x += deltaX;
-        this.y += deltaY;
-    }
-
-
-
+    // Przesuwa pozycje o jeden krok w linii prostej w strone celu.
+    // dt(czas kroku w sekundach)
     public void przemiesc(double dt, double v, Pozycja cel) {
-        double dx = cel.x - this.x;
-        double dy = cel.y - this.y;
+        double dx = cel.x - x;
+        double dy = cel.y - y;
         double odleglosc = Math.sqrt(dx * dx + dy * dy);
-        double krok = v * dt;
+        double droga = Math.abs(v) * dt;
 
-        if (odleglosc <= krok) {
-            this.x = cel.x;
-            this.y = cel.y;
+        if (droga >= odleglosc) {
+
+            x = cel.x;
+            y = cel.y;
         } else {
-
-            this.x += dx / odleglosc * krok;
-            this.y += dy / odleglosc * krok;
+            x = x + dx / odleglosc * droga;
+            y = y + dy / odleglosc * droga;
         }
     }
 
+    public void aktualizujPozycje(double deltaX, double deltaY) {
+        x = x + deltaX;
+        y = y + deltaY;
+    }
 
     public String getPozycja() {
-        return "X: " + x + ", Y: " + y;
+        return "(" + String.format("%.2f", x) + ", " + String.format("%.2f", y) + ")";
+    }
+
+    public double getX() {
+        return x;
+    }
+
+    public double getY() {
+        return y;
     }
 }
