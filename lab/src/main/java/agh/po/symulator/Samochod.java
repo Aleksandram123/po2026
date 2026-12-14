@@ -99,6 +99,24 @@ public class Samochod {
         return skrzynia;
     }
 
+    public String getModel() {
+        return model;
+    }
+
+    public String getNrRejest() {
+        return nrRejest;
+    }
+
+    public boolean isStanWlaczenia() {
+        return stanWlaczenia;
+    }
+
+
+    @Override
+    public String toString() {
+        return model + " (" + nrRejest + ")";
+    }
+
     public void wyswietlStan() {
         String bieg;
         if (skrzynia.getAktBieg() == -1) {
