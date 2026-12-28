@@ -4,14 +4,14 @@ public class Main
 {
     public static void main(String[] args) throws Exception
     {
-
-        Pozycja p = new Pozycja(0, 0);
+        // POZYCJA - petla symulacji: jedziemy z (0,0) do (3,4), v = 10, dt = 0.1
+        Pozycja pozycja = new Pozycja(0, 0);
         Pozycja cel = new Pozycja(3, 4);
         boolean dojechal = false;
         while (!dojechal)
         {
-            dojechal = p.przemiesc(0.1, 10, cel);
-            System.out.printf("Pozycja: (%.1f, %.1f)%n", p.getX(), p.getY());
+            dojechal = pozycja.przemiesc(0.1, 10, cel);
+            System.out.printf("Pozycja: (%.1f, %.1f)%n", pozycja.getX(), pozycja.getY());
         }
 
         // SILNIK
@@ -29,14 +29,14 @@ public class Main
         sprzeglo.zwolnij();
         System.out.println("Bieg: " + skrzynia.getAktBieg());
 
-        // WYJATEK, zmiana biegu bez sprzegla
+        // WYJATEK - zmiana biegu bez sprzegla
         try
         {
             skrzynia.zwiekszBieg();
         }
-        catch (Exception e)
+        catch (Exception wyjatek)
         {
-            System.out.println("Wyjatek: " + e.getMessage());
+            System.out.println("Wyjatek: " + wyjatek.getMessage());
         }
 
         // TEST WATKU BEZ GUI (lab 11): auto jedzie do (100, 0), wypisujemy pozycje przez 2 sekundy
@@ -50,14 +50,14 @@ public class Main
         auto.zwiekszBieg();
         auto.zwiekszBieg();          // bieg 2 -> przelozenie 1.0
         auto.zwolnijSprzeglo();
-        for (int i = 0; i < 12; i++)
+        for (int licznik = 0; licznik < 12; licznik++)
         {
             auto.zwiekszObroty();    // 800 + 12 * 100 = 2000 obrotow -> V = 0.01 * 2000 * 1.0 = 20
         }
         System.out.println("Auto: " + auto + ", predkosc: " + auto.getAktPredkosc());
 
         auto.jedzDo(new Pozycja(100, 0));
-        for (int i = 0; i < 20; i++)    // 20 * 100 ms = 2 sekundy
+        for (int krok = 0; krok < 20; krok++)    // 20 * 100 ms = 2 sekundy
         {
             Thread.sleep(100);
             System.out.println("Pozycja auta: " + auto.getAktPozycja());

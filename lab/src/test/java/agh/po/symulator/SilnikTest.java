@@ -8,46 +8,46 @@ public class SilnikTest
     @Test
     public void uruchomIZatrzymaj()
     {
-        Silnik s = new Silnik("V8", 200, 5000, 6000);
-        assertEquals(0, s.getObroty());      // przed
+        Silnik silnik = new Silnik("V8", 200, 5000, 6000);
+        assertEquals(0, silnik.getObroty());      // przed
 
-        s.uruchom();
-        assertEquals(800, s.getObroty());    // po
+        silnik.uruchom();
+        assertEquals(800, silnik.getObroty());    // po
 
-        s.zatrzymaj();
-        assertEquals(0, s.getObroty());      // zatrzymanie
+        silnik.zatrzymaj();
+        assertEquals(0, silnik.getObroty());      // zatrzymanie
     }
 
     @Test
     public void obrotyNiePrzekraczajaMax()
     {
-        Silnik s = new Silnik("V8", 200, 5000, 1000);
-        s.uruchom();
-        s.zwiekszObroty();
-        assertEquals(900, s.getObroty());
-        s.zwiekszObroty();
-        s.zwiekszObroty();
-        assertEquals(1000, s.getObroty());   // nie wiecej niz max
-        s.zmniejszObroty();
-        assertEquals(900, s.getObroty());
+        Silnik silnik = new Silnik("V8", 200, 5000, 1000);
+        silnik.uruchom();
+        silnik.zwiekszObroty();
+        assertEquals(900, silnik.getObroty());
+        silnik.zwiekszObroty();
+        silnik.zwiekszObroty();
+        assertEquals(1000, silnik.getObroty());   // nie wiecej niz max
+        silnik.zmniejszObroty();
+        assertEquals(900, silnik.getObroty());
     }
 
     @Test
     public void obrotyNieSpadajaPonizejJalowych()
     {
-        Silnik s = new Silnik("V8", 200, 5000, 6000);
-        s.uruchom();
-        s.zmniejszObroty();
-        assertEquals(800, s.getObroty());    // nie mniej niz 800
+        Silnik silnik = new Silnik("V8", 200, 5000, 6000);
+        silnik.uruchom();
+        silnik.zmniejszObroty();
+        assertEquals(800, silnik.getObroty());    // nie mniej niz 800
     }
 
     @Test
     public void wylaczonySilnikNieZwiekszaObrotow()
     {
-        Silnik s = new Silnik("V8", 200, 5000, 6000);
-        s.zwiekszObroty();
-        assertEquals(0, s.getObroty());
-        assertEquals("V8", s.getNazwa());
-        assertEquals(200, s.getWaga(), 0.0001);
+        Silnik silnik = new Silnik("V8", 200, 5000, 6000);
+        silnik.zwiekszObroty();
+        assertEquals(0, silnik.getObroty());
+        assertEquals("V8", silnik.getNazwa());
+        assertEquals(200, silnik.getWaga(), 0.0001);
     }
 }

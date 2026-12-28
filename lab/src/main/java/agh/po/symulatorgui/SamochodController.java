@@ -25,9 +25,9 @@ import java.io.IOException;
 
 public class SamochodController implements SamochodListener
 {
-    // lista wszystkich samochodow (do ComboBox)
+
     private ObservableList<Samochod> samochody = FXCollections.observableArrayList();
-    // aktualnie wybrany samochod
+
     private Samochod samochod;
 
     @FXML private TextField modelTextField;
@@ -68,7 +68,7 @@ public class SamochodController implements SamochodListener
     @FXML
     public void initialize()
     {
-
+        // kilka gotowych samochodow
         samochody.add(new Samochod("KR 12345", "Fiat", 120,
                 new Silnik("V8", 200, 5000, 6000),
                 new SkrzyniaBiegow("ZF", 50, 3000, 5, new Sprzeglo("Sachs", 10, 800)),
@@ -84,11 +84,11 @@ public class SamochodController implements SamochodListener
 
         carComboBox.setItems(samochody);
 
-        // wybor auta z listy, wypisz sie ze starego, zapisz do nowego
+
         carComboBox.setOnAction(event ->
                 ustawAktywny(carComboBox.getSelectionModel().getSelectedItem()));
 
-        // klikniecie na mapie, punkt klikniecia to nowy cel jazdy
+
         mapaPane.setOnMouseClicked(event ->
         {
             if (samochod != null)
@@ -97,21 +97,19 @@ public class SamochodController implements SamochodListener
             }
         });
 
-        // selectFirst() z kodu nie uruchamia setOnAction, wiec ustawAktywny wolamy sami
+
         carComboBox.getSelectionModel().selectFirst();
         ustawAktywny(carComboBox.getSelectionModel().getSelectedItem());
     }
 
-    // OBSERWATOR
-    // samochod wola update() po kazdej zmianie, takze z WLASNEGO watku (gdy jedzie),
-    // a okno wolno zmieniac tylko z watku JavaFX -> Platform.runLater
+
     @Override
     public void update()
     {
         Platform.runLater(() -> refresh());
     }
 
-    // zmiana aktywnego samochodu: wypisujemy sie ze starego, zapisujemy do nowego
+
     private void ustawAktywny(Samochod nowy)
     {
         if (samochod != null) samochod.removeListener(this);
@@ -120,7 +118,7 @@ public class SamochodController implements SamochodListener
         refresh();
     }
 
-    // wola to okno dodawania samochodu po zatwierdzeniu formularza
+
     public void dodajSamochod(Samochod nowy)
     {
         samochody.add(nowy);
@@ -128,12 +126,12 @@ public class SamochodController implements SamochodListener
         ustawAktywny(nowy);   // select() z kodu nie uruchamia setOnAction
     }
 
-    // sprawdzenie dla okna dodawania czy taki numer rejestracyjny juz jest na liscie
+
     public boolean czyNumerIstnieje(String nrRejest)
     {
-        for (Samochod s : samochody)
+        for (Samochod auto : samochody)
         {
-            if (s.getNrRejest().equalsIgnoreCase(nrRejest))
+            if (auto.getNrRejest().equalsIgnoreCase(nrRejest))
             {
                 return true;
             }
@@ -141,8 +139,6 @@ public class SamochodController implements SamochodListener
         return false;
     }
 
-    // PRZYCISKI
-    // refresh() nie jest juz potrzebne, samochod sam powiadamia okno (obserwator)
 
     // FXML samochod
     @FXML
@@ -165,9 +161,9 @@ public class SamochodController implements SamochodListener
         {
             samochod.zwiekszBieg();
         }
-        catch (Exception e)
+        catch (Exception wyjatek)
         {
-            pokazBlad(e.getMessage());
+            pokazBlad(wyjatek.getMessage());
         }
     }
 
@@ -178,9 +174,9 @@ public class SamochodController implements SamochodListener
         {
             samochod.zmniejszBieg();
         }
-        catch (Exception e)
+        catch (Exception wyjatek)
         {
-            pokazBlad(e.getMessage());
+            pokazBlad(wyjatek.getMessage());
         }
     }
 
@@ -210,7 +206,7 @@ public class SamochodController implements SamochodListener
         samochod.zwolnijSprzeglo();
     }
 
-    // przycisk "Dodaj nowy" -> otwiera drugie okno z formularzem
+
     @FXML
     private void onDodajNowyButton() throws IOException
     {
@@ -223,7 +219,7 @@ public class SamochodController implements SamochodListener
         stage.show();
     }
 
-    //  POMOCNICZE
+
     private void pokazBlad(String wiadomosc)
     {
         Alert alert = new Alert(Alert.AlertType.ERROR);
@@ -233,11 +229,11 @@ public class SamochodController implements SamochodListener
         alert.showAndWait();
     }
 
-    private void pokazKomponent(Komponent k, TextField nazwa, TextField cena, TextField waga)
+    private void pokazKomponent(Komponent komponent, TextField nazwa, TextField cena, TextField waga)
     {
-        nazwa.setText(k.getNazwa());
-        cena.setText(String.valueOf(k.getCena()));
-        waga.setText(String.valueOf(k.getWaga()));
+        nazwa.setText(komponent.getNazwa());
+        cena.setText(String.valueOf(komponent.getCena()));
+        waga.setText(String.valueOf(komponent.getWaga()));
     }
 
     private void refresh()

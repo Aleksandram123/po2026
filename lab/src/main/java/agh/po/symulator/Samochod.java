@@ -5,7 +5,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 public class Samochod extends Thread
 {
-    private static final double A = 0.01;   // V = A * obroty * przelozenie
+    private static final double STALA_A = 0.01;   // V = A * obroty * przelozenie
     public static final double DT = 0.1;
 
     private boolean stanWlaczenia;
@@ -47,14 +47,14 @@ public class Samochod extends Thread
     }
 
 
-    public void addListener(SamochodListener l) { listeners.add(l); }
-    public void removeListener(SamochodListener l) { listeners.remove(l); }
+    public void addListener(SamochodListener listener) { listeners.add(listener); }
+    public void removeListener(SamochodListener listener) { listeners.remove(listener); }
 
     private void notifyListeners()
     {
-        for (SamochodListener l : listeners)
+        for (SamochodListener listener : listeners)
         {
-            l.update();
+            listener.update();
         }
     }
 
@@ -64,7 +64,7 @@ public class Samochod extends Thread
     {
         while (true)
         {
-            Pozycja docelowa = cel;
+            Pozycja docelowa = cel;   // kopia, bo cel moze sie zmienic w trakcie (klikniecie)
             if (docelowa != null && !aktualnaPozycja.rowna(docelowa))
             {
                 aktualnaPozycja.przemiesc(DT, Math.abs(getAktPredkosc()), docelowa);
@@ -74,9 +74,9 @@ public class Samochod extends Thread
             {
                 Thread.sleep(100);    // 100 ms przerwy = jeden krok co 0.1 s
             }
-            catch (InterruptedException e)
+            catch (InterruptedException wyjatek)
             {
-                return;               // ktos przerwal watek -> konczymy
+                return;
             }
         }
     }
@@ -100,18 +100,18 @@ public class Samochod extends Thread
         sprzegloAuta.wcisnij();
         try
         {
-            while (skrzynia.getAktBieg() > SkrzyniaBiegow.luz)
+            while (skrzynia.getAktBieg() > SkrzyniaBiegow.LUZ)   // z biegu do przodu -> w dol do luzu
             {
                 skrzynia.zmniejszBieg();
             }
-            while (skrzynia.getAktBieg() < SkrzyniaBiegow.luz)
+            while (skrzynia.getAktBieg() < SkrzyniaBiegow.LUZ)   // ze wstecznego -> w gore do luzu
             {
                 skrzynia.zwiekszBieg();
             }
         }
-        catch (Exception e)
+        catch (Exception wyjatek)
         {
-            System.out.println("Blad: " + e.getMessage());
+            System.out.println("Blad: " + wyjatek.getMessage());
         }
         sprzegloAuta.zwolnij();
 
@@ -123,7 +123,7 @@ public class Samochod extends Thread
 
     public void zwiekszBieg() throws Exception
     {
-        skrzynia.zwiekszBieg();
+        skrzynia.zwiekszBieg();   // gdy brak sprzegla -> wyjatek leci dalej do kontrolera
         notifyListeners();
     }
 
@@ -165,8 +165,8 @@ public class Samochod extends Thread
         {
             return 0.0;
         }
-        double v = A * silnik.getObroty() * skrzynia.getAktPrzelozenie();
-        return Math.max(-predkoscMax, Math.min(v, predkoscMax));
+        double predkosc = STALA_A * silnik.getObroty() * skrzynia.getAktPrzelozenie();
+        return Math.max(-predkoscMax, Math.min(predkosc, predkoscMax));
     }
 
     public double getWaga()

@@ -3,10 +3,10 @@ package agh.po.symulator;
 public class SkrzyniaBiegow extends Komponent // -1 wsteczny 0 luz
 {
     // V = A * obroty * przelozenie
-    private static final double przelozenieStale = 0.5;
-    private static final double przelozeniewstecz = -0.5;
-    public static final int wsteczny = -1;
-    public static final int luz = 0;
+    private static final double PRZELOZENIE_STALE = 0.5;
+    private static final double PRZELOZENIE_WSTECZ = -0.5;
+    public static final int WSTECZNY = -1;
+    public static final int LUZ = 0;
     private int aktualnyBieg;
     private final int iloscBiegow;
     private double aktualnePrzelozenie;
@@ -25,15 +25,15 @@ public class SkrzyniaBiegow extends Komponent // -1 wsteczny 0 luz
         }
         this.iloscBiegow = iloscBiegow;
         this.podlaczoneSprzeglo = podlaczoneSprzeglo;
-        this.aktualnyBieg = luz;
+        this.aktualnyBieg = LUZ;
         this.aktualnePrzelozenie = 0.0;
     }
     private void aktualizujPrzelozenie()
     {
-        if (aktualnyBieg == wsteczny)
-            aktualnePrzelozenie = przelozeniewstecz;
+        if (aktualnyBieg == WSTECZNY)
+            aktualnePrzelozenie = PRZELOZENIE_WSTECZ;
         else
-            aktualnePrzelozenie = aktualnyBieg * przelozenieStale;
+            aktualnePrzelozenie = aktualnyBieg * PRZELOZENIE_STALE;
     }
 
     public void zwiekszBieg() throws Exception
@@ -49,7 +49,7 @@ public class SkrzyniaBiegow extends Komponent // -1 wsteczny 0 luz
     public void zmniejszBieg() throws Exception
     {
         sprawdzSprzeglo();
-        if (aktualnyBieg > wsteczny)
+        if (aktualnyBieg > WSTECZNY)
         {
             aktualnyBieg--;
             aktualizujPrzelozenie();
@@ -68,5 +68,5 @@ public class SkrzyniaBiegow extends Komponent // -1 wsteczny 0 luz
     public double getAktPrzelozenie() { return aktualnePrzelozenie; }
     public int getIloscBiegow() { return iloscBiegow; }
     public Sprzeglo getSprzeglo() { return podlaczoneSprzeglo; }
-    public boolean isWsteczny() { return aktualnyBieg == wsteczny; }
+    public boolean isWsteczny() { return aktualnyBieg == WSTECZNY; }
 }

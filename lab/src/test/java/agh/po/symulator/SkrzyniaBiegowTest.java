@@ -22,7 +22,7 @@ public class SkrzyniaBiegowTest
         {
             skrzynia.zwiekszBieg();
         }
-        catch (Exception e)
+        catch (Exception wyjatek)
         {
             // spodziewany wyjatek
         }
@@ -53,10 +53,10 @@ public class SkrzyniaBiegowTest
         SkrzyniaBiegow skrzynia = new SkrzyniaBiegow("ZF", 50, 3000, 3, sprzeglo);
         sprzeglo.wcisnij();
 
-        for (int i = 0; i < 10; i++) skrzynia.zwiekszBieg();
+        for (int licznik = 0; licznik < 10; licznik++) skrzynia.zwiekszBieg();
         assertEquals(3, skrzynia.getAktBieg());                 // max = iloscBiegow
 
-        for (int i = 0; i < 10; i++) skrzynia.zmniejszBieg();
+        for (int licznik = 0; licznik < 10; licznik++) skrzynia.zmniejszBieg();
         assertEquals(-1, skrzynia.getAktBieg());                // min = wsteczny
         assertTrue(skrzynia.isWsteczny());
     }

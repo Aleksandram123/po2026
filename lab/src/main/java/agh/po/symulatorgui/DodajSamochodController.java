@@ -23,7 +23,7 @@ public class DodajSamochodController
     @FXML private Button confirmButton;
     @FXML private Button cancelButton;
 
-    // glowny kontroler, jemu oddajemy nowy samochod
+
     private SamochodController mainController;
 
     public void setMainController(SamochodController mainController)
@@ -44,11 +44,11 @@ public class DodajSamochodController
     @FXML
     private void onConfirmButton()
     {
-        // trim()
+
         String model = modelTextField.getText().trim();
         String nrRejest = registrationTextField.getText().trim();
 
-        // walidacja: puste pola
+
         if (model.isEmpty())
         {
             pokazBlad("Podaj model");
@@ -59,19 +59,19 @@ public class DodajSamochodController
             pokazBlad("Podaj numer rejestracyjny");
             return;
         }
-        //  walidacja: numer juz istnieje
+
         if (mainController.czyNumerIstnieje(nrRejest))
         {
             pokazBlad("Samochód o numerze " + nrRejest + " już jest na liście");
             return;
         }
-        //  walidacja: liczba (litery zamiast liczby -> NumberFormatException)
+
         double predkoscMax;
         try
         {
             predkoscMax = Double.parseDouble(predkoscMaxTextField.getText().trim());
         }
-        catch (NumberFormatException e)
+        catch (NumberFormatException wyjatek)
         {
             pokazBlad("Prędkość maksymalna musi być liczbą");
             return;
@@ -82,8 +82,8 @@ public class DodajSamochodController
             return;
         }
 
-        // skladamy samochod
-        Silnik silnik = engineComboBox.getValue().utworz();
+
+        Silnik silnik = engineComboBox.getValue().utworz();   // nowy silnik z wybranego rodzaju
         int biegi = biegiComboBox.getValue();
         SkrzyniaBiegow skrzynia = new SkrzyniaBiegow("Skrzynia " + biegi + "-biegowa", 40, 3000, biegi,
                 new Sprzeglo("Sprzęgło standard", 8, 600));
@@ -101,7 +101,7 @@ public class DodajSamochodController
 
     private void zamknij()
     {
-        // bierzemy okno, w ktorym jest przycisk, i je zamykamy
+
         Stage stage = (Stage) confirmButton.getScene().getWindow();
         stage.close();
     }
