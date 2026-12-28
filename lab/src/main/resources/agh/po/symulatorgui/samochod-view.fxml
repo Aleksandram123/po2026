@@ -81,7 +81,7 @@
                         </GridPane>
                         <HBox spacing="8">
                             <Button fx:id="dodajGazuButton" text="Dodaj gazu" onAction="#onDodajGazuButton"/>
-                            <Button fx:id="zmnieGazuButton" text="Zmniejsz gazu" onAction="#onZmniejszGazButton"/>
+                            <Button fx:id="zmniejszGazButton" text="Zmniejsz gazu" onAction="#onZmniejszGazButton"/>
                         </HBox>
                     </VBox>
                 </TitledPane>
@@ -117,16 +117,16 @@
                 <padding><Insets top="6" right="6" bottom="6" left="6"/></padding>
                 <Label text="Samochód:"/>
                 <ComboBox fx:id="carComboBox" prefWidth="180"/>
-                <Button fx:id="dodajNowyButton" text="Dodaj nowy"/>
+                <Button fx:id="dodajNowyButton" text="Dodaj nowy" onAction="#onDodajNowyButton"/>
                 <Button fx:id="usunButton" text="Usuń"/>
             </HBox>
 
             <!-- Pane: dzieci ustawiamy wspolrzednymi (layoutX, layoutY) - pod jezdzenie autem -->
             <Pane fx:id="mapaPane" style="-fx-background-color: lightgreen;" VBox.vgrow="ALWAYS">
-                <ImageView fx:id="carImageView" layoutX="20" layoutY="20" fitWidth="40" fitHeight="28" preserveRatio="true">
+                <ImageView fx:id="carImageView" layoutX="0" layoutY="0" fitWidth="40" fitHeight="28" preserveRatio="true">
                     <Image url="@/images/car.png"/>
                 </ImageView>
             </Pane>
         </VBox>
     </center>
-</BorderPane>
+        </BorderPane>

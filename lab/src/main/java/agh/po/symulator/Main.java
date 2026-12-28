@@ -1,62 +1,66 @@
 package agh.po.symulator;
 
-public class Main {
-    public static void main(String[] args) {
+public class Main
+{
+    public static void main(String[] args) throws Exception
+    {
 
-        Silnik silnik = new Silnik("Toyota", "1.8 VVT-i", 120, 8000, 6500);
-        Sprzeglo sprzeglo = new Sprzeglo("Valeo", "V200", 7, 600);
-        SkrzyniaBiegow skrzynia = new SkrzyniaBiegow("Aisin", "M6", 40, 3000, 6, sprzeglo);
-        Samochod auto = new Samochod("KR 1234A", "Toyota Corolla", 190, silnik, skrzynia, new Pozycja(0, 0));
+        Pozycja p = new Pozycja(0, 0);
+        Pozycja cel = new Pozycja(3, 4);
+        boolean dojechal = false;
+        while (!dojechal)
+        {
+            dojechal = p.przemiesc(0.1, 10, cel);
+            System.out.printf("Pozycja: (%.1f, %.1f)%n", p.getX(), p.getY());
+        }
+
+        // SILNIK
+        Silnik silnik = new Silnik("V8", 200, 5000, 6000);
+        silnik.uruchom();
+        silnik.zwiekszObroty();
+        System.out.println("Obroty: " + silnik.getObroty());
+
+        // SPRZEGLO + SKRZYNIA
+        Sprzeglo sprzeglo = new Sprzeglo("Sachs", 10, 800);
+        SkrzyniaBiegow skrzynia = new SkrzyniaBiegow("ZF", 50, 3000, 5, sprzeglo);
+
+        sprzeglo.wcisnij();
+        skrzynia.zwiekszBieg();
+        sprzeglo.zwolnij();
+        System.out.println("Bieg: " + skrzynia.getAktBieg());
+
+        // WYJATEK, zmiana biegu bez sprzegla
+        try
+        {
+            skrzynia.zwiekszBieg();
+        }
+        catch (Exception e)
+        {
+            System.out.println("Wyjatek: " + e.getMessage());
+        }
+
+        // TEST WATKU BEZ GUI (lab 11): auto jedzie do (100, 0), wypisujemy pozycje przez 2 sekundy
+        Silnik silnikAuta = new Silnik("V8", 200, 5000, 6000);
+        Sprzeglo sprzegloAuta = new Sprzeglo("Sachs", 10, 800);
+        SkrzyniaBiegow skrzyniaAuta = new SkrzyniaBiegow("ZF", 50, 3000, 5, sprzegloAuta);
+        Samochod auto = new Samochod("KR 12345", "Fiat", 120, silnikAuta, skrzyniaAuta, new Pozycja(0, 0));
 
         auto.wlacz();
-
-        // 1. zmiana biegu bez sprzegla(wyjatek)
-        try {
-            skrzynia.zwiekszBieg();
-        } catch (IllegalStateException e) {
-            System.out.println("Wyjatek: " + e.getMessage());
+        auto.wcisnijSprzeglo();
+        auto.zwiekszBieg();
+        auto.zwiekszBieg();          // bieg 2 -> przelozenie 1.0
+        auto.zwolnijSprzeglo();
+        for (int i = 0; i < 12; i++)
+        {
+            auto.zwiekszObroty();    // 800 + 12 * 100 = 2000 obrotow -> V = 0.01 * 2000 * 1.0 = 20
         }
+        System.out.println("Auto: " + auto + ", predkosc: " + auto.getAktPredkosc());
 
-        // poprawna zmiana biegow i dodanie gazu
-        try {
-            sprzeglo.wcisnij();
-            skrzynia.zwiekszBieg();
-            skrzynia.zwiekszBieg();
-            sprzeglo.zwolnij();
-            silnik.zwiekszObroty(1000);
-        } catch (IllegalStateException | IllegalArgumentException e) {
-            System.out.println("Wyjatek: " + e.getMessage());
+        auto.jedzDo(new Pozycja(100, 0));
+        for (int i = 0; i < 20; i++)    // 20 * 100 ms = 2 sekundy
+        {
+            Thread.sleep(100);
+            System.out.println("Pozycja auta: " + auto.getAktPozycja());
         }
-        auto.wyswietlStan();
-
-        // jazda do celu
-        auto.jedzDo(new Pozycja(100, 50));
-
-        // przekroczenie max obrotow(wyjatek)
-        try {
-            silnik.zwiekszObroty(10000);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Wyjatek: " + e.getMessage());
-        }
-
-        // wrzucamy wsteczny: 2 -> 1 -> 0 (luz) -> -1 (wsteczny)(wyjatek)
-        try {
-            sprzeglo.wcisnij();
-            skrzynia.zmniejszBieg();
-            skrzynia.zmniejszBieg();
-            skrzynia.zmniejszBieg();
-            System.out.println("Wrzucono wsteczny, bieg: " + skrzynia.getAktBieg());
-            skrzynia.zmniejszBieg();
-        } catch (IllegalStateException | IllegalArgumentException e) {
-            System.out.println("Wyjatek: " + e.getMessage());
-        }
-        sprzeglo.zwolnij();
-        auto.wyswietlStan();
-
-        // cofamy o 10 w lewo
-        auto.jedzDo(new Pozycja(90, 50));
-
-        auto.wylacz();
-        auto.wyswietlStan();
     }
 }

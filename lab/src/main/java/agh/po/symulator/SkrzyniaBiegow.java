@@ -1,61 +1,72 @@
 package agh.po.symulator;
 
-public class SkrzyniaBiegow extends Komponent {
-    private int aktualnyBieg;   // -1 = wsteczny, 0 = luz, 1..iloscBiegow = biegi do przodu
-    private int iloscBiegow;
+public class SkrzyniaBiegow extends Komponent // -1 wsteczny 0 luz
+{
+    // V = A * obroty * przelozenie
+    private static final double przelozenieStale = 0.5;
+    private static final double przelozeniewstecz = -0.5;
+    public static final int wsteczny = -1;
+    public static final int luz = 0;
+    private int aktualnyBieg;
+    private final int iloscBiegow;
     private double aktualnePrzelozenie;
-    private Sprzeglo sprzeglo;
+    private final Sprzeglo podlaczoneSprzeglo;
 
-    public SkrzyniaBiegow(String producent, String model, double waga, double cena,
-                          int iloscBiegow, Sprzeglo sprzeglo) {
-        super("Skrzynia biegow", producent, model, waga, cena);
+    public SkrzyniaBiegow(String nazwa, double waga, double cena, int iloscBiegow, Sprzeglo podlaczoneSprzeglo)
+    {
+        super(nazwa, waga, cena);
+        if (iloscBiegow < 1)
+        {
+            throw new IllegalArgumentException("Co najmniej 1 bieg");
+        }
+        if (podlaczoneSprzeglo == null)
+        {
+            throw new IllegalArgumentException("Sprzeglo musi byc!!!");
+        }
         this.iloscBiegow = iloscBiegow;
-        this.sprzeglo = sprzeglo;
-        this.aktualnyBieg = 0;
-        this.aktualnePrzelozenie = 0;
+        this.podlaczoneSprzeglo = podlaczoneSprzeglo;
+        this.aktualnyBieg = luz;
+        this.aktualnePrzelozenie = 0.0;
+    }
+    private void aktualizujPrzelozenie()
+    {
+        if (aktualnyBieg == wsteczny)
+            aktualnePrzelozenie = przelozeniewstecz;
+        else
+            aktualnePrzelozenie = aktualnyBieg * przelozenieStale;
     }
 
-    public void zwiekszBieg() {
-        if (!sprzeglo.isStanSprzegla()) {
-            throw new IllegalStateException("Nie mozna zmienic biegu bez wcisnietego sprzegla!");
+    public void zwiekszBieg() throws Exception
+    {
+        sprawdzSprzeglo();
+        if (aktualnyBieg < iloscBiegow)
+        {
+            aktualnyBieg++;
+            aktualizujPrzelozenie();
         }
-        if (aktualnyBieg == iloscBiegow) {
-            throw new IllegalArgumentException("To juz najwyzszy bieg!");
+    }
+
+    public void zmniejszBieg() throws Exception
+    {
+        sprawdzSprzeglo();
+        if (aktualnyBieg > wsteczny)
+        {
+            aktualnyBieg--;
+            aktualizujPrzelozenie();
         }
-        aktualnyBieg++;
-        aktualnePrzelozenie = aktualnyBieg * 0.5;
     }
 
-    public void zmniejszBieg() {
-        if (!sprzeglo.isStanSprzegla()) {
-            throw new IllegalStateException("Nie mozna zmienic biegu bez wcisnietego sprzegla!");
+    private void sprawdzSprzeglo() throws Exception
+    {
+        if (!podlaczoneSprzeglo.isWcisniete())
+        {
+            throw new Exception("Wcisnij sprzeglo!!!");
         }
-        if (aktualnyBieg == -1) {
-            throw new IllegalArgumentException("Jestes juz na wstecznym, nizej sie nie da!");
-        }
-        aktualnyBieg--;
-        aktualnePrzelozenie = aktualnyBieg * 0.5; // dla wstecznego wychodzi ujemne
     }
 
-    // ustawia luz (uzywane przy wylaczaniu samochodu)
-    public void zerujBieg() {
-        aktualnyBieg = 0;
-        aktualnePrzelozenie = 0;
-    }
-
-    public int getAktBieg() {
-        return aktualnyBieg;
-    }
-
-    public double getAktPrzelozenie() {
-        return aktualnePrzelozenie;
-    }
-
-    public int getIloscBiegow() {
-        return iloscBiegow;
-    }
-
-    public Sprzeglo getSprzeglo() {
-        return sprzeglo;
-    }
+    public int getAktBieg() { return aktualnyBieg; }
+    public double getAktPrzelozenie() { return aktualnePrzelozenie; }
+    public int getIloscBiegow() { return iloscBiegow; }
+    public Sprzeglo getSprzeglo() { return podlaczoneSprzeglo; }
+    public boolean isWsteczny() { return aktualnyBieg == wsteczny; }
 }

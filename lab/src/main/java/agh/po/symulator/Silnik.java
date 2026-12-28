@@ -1,54 +1,43 @@
 package agh.po.symulator;
 
-public class Silnik extends Komponent {
+public class Silnik extends Komponent
+{
     private int maxObroty;
     private int obroty;
 
-    public Silnik(String producent, String model, double waga, double cena, int maxObroty) {
-        super("Silnik", producent, model, waga, cena);
+    public Silnik(String nazwa, double waga, double cena, int maxObroty)
+    {
+        super(nazwa, waga, cena); // dziedziczone z komponentu
         this.maxObroty = maxObroty;
         this.obroty = 0;
     }
 
-    // ustawia obroty na wartosc poczatkowa
-    public void uruchom() {
+    public void uruchom()
+    {
         obroty = 800;
-        System.out.println("Silnik uruchomiony, obroty: " + obroty);
     }
 
-    // zeruje obroty
-    public void zatrzymaj() {
+    public void zatrzymaj()
+    {
         obroty = 0;
-        System.out.println("Silnik zatrzymany");
     }
 
-    // kontrola obrotow(musza byc w zakresie 0 ... maxObroty)
-    public void ustawObroty(int noweObroty) {
-        if (obroty == 0 && noweObroty > 0) {
-            throw new IllegalStateException("Silnik jest wylaczony! Najpierw go uruchom.");
+    public void zwiekszObroty() // +100
+    {
+        if (obroty > 0)
+        {
+            obroty = Math.min(obroty + 100, maxObroty);
         }
-        if (noweObroty < 0) {
-            throw new IllegalArgumentException("Obroty nie moga byc mniejsze od 0!");
+    }
+
+    public void zmniejszObroty() // -100, ale nie ponizej 800 (jalowe)
+    {
+        if (obroty > 800)
+        {
+            obroty = Math.max(obroty - 100, 800);
         }
-        if (noweObroty > maxObroty) {
-            throw new IllegalArgumentException("Przekroczono max obroty (" + maxObroty + ")!");
-        }
-        obroty = noweObroty;
     }
 
-    public void zwiekszObroty(int oIle) {
-        ustawObroty(obroty + oIle);
-    }
-
-    public void zmniejszObroty(int oIle) {
-        ustawObroty(obroty - oIle);
-    }
-
-    public int getObroty() {
-        return obroty;
-    }
-
-    public int getMaxObroty() {
-        return maxObroty;
-    }
+    public int getObroty() { return obroty; }
+    public int getMaxObroty() { return maxObroty; }
 }

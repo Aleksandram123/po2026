@@ -1,115 +1,63 @@
 package agh.po.symulator;
 
-import org.junit.jupiter.api.Test;
+import org.junit.Test;
+import static org.junit.Assert.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-class PozycjaTest {
-
-    private static final double DELTA = 0.0001;
+public class PozycjaTest
+{
+    @Test
+    public void konstdom00()
+    {
+        Pozycja p = new Pozycja();
+        assertEquals(0.0, p.getX(), 0.0001);
+        assertEquals(0.0, p.getY(), 0.0001);
+    }
 
     @Test
-    void ruchWzdluzOsiX() {
+    public void odlegloscDo()
+    {
         Pozycja p = new Pozycja(0, 0);
-        Pozycja cel = new Pozycja(10, 0);
-
-        p.przemiesc(0.1, 10, cel);
-
-        assertEquals(1.0, p.getX(), DELTA);
-        assertEquals(0.0, p.getY(), DELTA);
+        assertEquals(5.0, p.odlegloscDo(new Pozycja(3, 4)), 0.0001);
     }
 
     @Test
-    void ruchWzdluzOsiY() {
-        Pozycja p = new Pozycja(5, 5);
-        Pozycja cel = new Pozycja(5, 20);
-
-        p.przemiesc(0.1, 20, cel);
-
-        assertEquals(5.0, p.getX(), DELTA);
-        assertEquals(7.0, p.getY(), DELTA);
-    }
-
-    @Test
-    void ruchPoSkosie() {
+    public void przemiesc1krok()
+    {
         Pozycja p = new Pozycja(0, 0);
-        Pozycja cel = new Pozycja(30, 40);
+        boolean czywCelu = p.przemiesc(0.1, 10, new Pozycja(3, 4));
 
-        p.przemiesc(0.1, 50, cel);
-
-        assertEquals(3.0, p.getX(), DELTA);
-        assertEquals(4.0, p.getY(), DELTA);
+        assertEquals(0.6, p.getX(), 0.0001);
+        assertEquals(0.8, p.getY(), 0.0001);
+        assertFalse(czywCelu);
     }
 
     @Test
-    void ruchWLewoIWGore() {
-        Pozycja p = new Pozycja(10, 10);
-        Pozycja cel = new Pozycja(4, 2);
+    public void przemiescprzykl()
+    {
+        // start (0,1), cel (3,5), krok = 1 -> (0.6, 1.8)
+        Pozycja p = new Pozycja(0, 1);
+        p.przemiesc(0.1, 10, new Pozycja(3, 5));
 
-        p.przemiesc(0.1, 20, cel);
-
-        assertEquals(8.8, p.getX(), DELTA);
-        assertEquals(8.4, p.getY(), DELTA);
+        assertEquals(0.6, p.getX(), 0.0001);
+        assertEquals(1.8, p.getY(), 0.0001);
     }
 
     @Test
-    void niePrzeskakujeCelu() {
+    public void bezprzejechania()
+    {
+        // krok = 100 * 0.1 , do celu 5
         Pozycja p = new Pozycja(0, 0);
-        Pozycja cel = new Pozycja(1, 1);
+        boolean wCelu = p.przemiesc(0.1, 100, new Pozycja(3, 4));
 
-        p.przemiesc(0.1, 100, cel);
-
-        assertEquals(1.0, p.getX(), DELTA);
-        assertEquals(1.0, p.getY(), DELTA);
+        assertEquals(3.0, p.getX(), 0.0001);
+        assertEquals(4.0, p.getY(), 0.0001);
+        assertTrue(wCelu);
     }
 
-    @Test
-    void zerowaPredkosc() {
-        Pozycja p = new Pozycja(3, 3);
-        Pozycja cel = new Pozycja(10, 10);
-
-        p.przemiesc(0.1, 0, cel);
-
-        assertEquals(3.0, p.getX(), DELTA);
-        assertEquals(3.0, p.getY(), DELTA);
-    }
-
-    @Test
-    void jestJuzWCelu() {
-        Pozycja p = new Pozycja(2, 3);
-        Pozycja cel = new Pozycja(2, 3);
-
-        p.przemiesc(0.1, 10, cel);
-
-        assertEquals(2.0, p.getX(), DELTA);
-        assertEquals(3.0, p.getY(), DELTA);
-    }
-
-    @Test
-    void ujemnaPredkoscNaWstecznym() {
+    @Test(expected = IllegalArgumentException.class)
+    public void ujemnaVWyjatek()
+    {
         Pozycja p = new Pozycja(0, 0);
-        Pozycja cel = new Pozycja(10, 0);
-
-        p.przemiesc(0.1, -10, cel);
-
-        assertEquals(1.0, p.getX(), DELTA);
-        assertEquals(0.0, p.getY(), DELTA);
-    }
-
-    @Test
-    void kilkaKrokowDoCelu() {
-        Pozycja p = new Pozycja(0, 0);
-        Pozycja cel = new Pozycja(3, 4);
-
-
-        for (int i = 0; i < 4; i++) {
-            p.przemiesc(0.1, 10, cel);
-        }
-        assertEquals(2.4, p.getX(), DELTA);
-        assertEquals(3.2, p.getY(), DELTA);
-
-        p.przemiesc(0.1, 10, cel);
-        assertEquals(3.0, p.getX(), DELTA);
-        assertEquals(4.0, p.getY(), DELTA);
+        p.przemiesc(0.1, -10, new Pozycja(3, 4));
     }
 }
