@@ -4,12 +4,12 @@ public class Pozycja
     private double x;
     private double y;
 
-    public Pozycja() // bez liczb w nawiasie -> bazowa (0,0)
+    public Pozycja() // bez liczb w nawiasie, bazowa (0,0)
     {
         this(0.0, 0.0); //start
     }
 
-    public Pozycja(double x, double y)// z liczbami w nawiasie -> (x,y)
+    public Pozycja(double x, double y)// z liczbami w nawiasie, (x,y)
     {
         this.x = x;
         this.y = y;
@@ -64,14 +64,15 @@ public class Pozycja
 
         else // o ile auto w góre a o ile w bok
         {
-            // np. start (0,1) koniec x=3 y=5 krok = 1
-            double deltaX = (cel.x - x) / odlegloscDo(cel) * krok; // przemieszczenie = 3 / 5 * 1
-            double deltaY = (cel.y - y) / odlegloscDo(cel) * krok; // przemieszczenie = 4 / 5 * 1
+
+            double deltaX = (cel.x - x) / odlegloscDo(cel) * krok; // jaka czesc kazdego kroku idzie w bok razy krok
+            double deltaY = (cel.y - y) / odlegloscDo(cel) * krok;
             aktualizujPozycje(deltaX, deltaY);
             return false;
         }
     }
-
+    //czy ta pozycja jest (prawie) taka sama jak "inna", bo przez zaokraglenia w komputerze
+    // np. 0.1 + 0.2 daje 0.30000000000000004, a nie dokladnie 0.3
     public boolean rowna(Pozycja inna)
     {
         return Math.abs(x - inna.x) < 0.0001 && Math.abs(y - inna.y) < 0.0001;

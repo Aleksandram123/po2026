@@ -1,7 +1,7 @@
 package agh.po.symulator;
 
 
-// enum = typ z ustalona lista wartosci (tu: BENZYNOWY i DIESEL).
+// enum = typ z ustalona lista wartosci (tu: BENZYNOWY i DIESEL)
 public enum RodzajSilnika
 {
     BENZYNOWY("Benzynowy 1.6", 120, 6000, 6500),
@@ -26,7 +26,7 @@ public enum RodzajSilnika
         return new Silnik(nazwa, waga, cena, maxObroty);
     }
 
-    // ten tekst widac w ComboBox
+    // ten tekst widac w ComboBox (ladny tekst Diesel 2.0 TDI, a nie disel)
     @Override
     public String toString()
     {

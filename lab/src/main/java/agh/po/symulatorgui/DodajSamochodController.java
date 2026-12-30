@@ -15,6 +15,7 @@ import javafx.stage.Stage;
 
 public class DodajSamochodController
 {
+    //POLA @FXML
     @FXML private TextField modelTextField;
     @FXML private TextField registrationTextField;
     @FXML private TextField predkoscMaxTextField;
@@ -24,8 +25,11 @@ public class DodajSamochodController
     @FXML private Button cancelButton;
 
 
+    // Referencja (odnosnik) do kontrolera GLOWNEGO okna
     private SamochodController mainController;
 
+    // Bez tego to okno nie wiedzialoby, komu oddac samochod
+    // Wola to GLOWNY kontroler zaraz po otwarciu tego okna
     public void setMainController(SamochodController mainController)
     {
         this.mainController = mainController;
@@ -89,10 +93,12 @@ public class DodajSamochodController
                 new Sprzeglo("Sprzęgło standard", 8, 600));
         Samochod nowy = new Samochod(nrRejest, model, predkoscMax, silnik, skrzynia, new Pozycja(0, 0));
 
+        //dopisuje go do listy w ComboBox
         mainController.dodajSamochod(nowy);
         zamknij();
     }
 
+    //anuluj
     @FXML
     private void onCancelButton()
     {

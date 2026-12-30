@@ -3,8 +3,10 @@ package agh.po.symulator;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+//po utworzeniu odpala w tle pętlę jazdy i przez listenerów daje znać oknu co się dzieje
 public class Samochod extends Thread
 {
+    //WIELKIMI LITERAMI niezmienna wartosc dla wszystkich aut
     private static final double STALA_A = 0.01;   // V = A * obroty * przelozenie
     public static final double DT = 0.1;
 
@@ -16,10 +18,10 @@ public class Samochod extends Thread
     private final SkrzyniaBiegow skrzynia;
     private final Pozycja aktualnaPozycja;
 
-
+    //pole trzymające punkt, do którego ma jechać auto
     private volatile Pozycja cel;
 
-
+    //lista obserwatorow
     private final List<SamochodListener> listeners = new CopyOnWriteArrayList<>();
 
 
@@ -37,8 +39,9 @@ public class Samochod extends Thread
         this.aktualnaPozycja = startowa;
         this.stanWlaczenia = false;
 
-        setDaemon(true);
-        start();
+
+        setDaemon(true); //jak zamkniesz okno, nie blokuj wyjścia z programu
+        start(); //uruchamia NOWY watek, a Java sama wola w nim run()
     }
 
     public Samochod(String nrRejest, String model, double predkoscMax, Silnik silnik, SkrzyniaBiegow skrzynia)
@@ -50,6 +53,7 @@ public class Samochod extends Thread
     public void addListener(SamochodListener listener) { listeners.add(listener); }
     public void removeListener(SamochodListener listener) { listeners.remove(listener); }
 
+
     private void notifyListeners()
     {
         for (SamochodListener listener : listeners)
@@ -59,6 +63,8 @@ public class Samochod extends Thread
     }
 
 
+    //Jazda do celu
+    //@Override nadpisuje pusta metode run() z klasy Thread
     @Override
     public void run()
     {
@@ -81,6 +87,7 @@ public class Samochod extends Thread
         }
     }
 
+    //ustawia nowy cel(tylko zapis, wola to klik na mapie w kontrolerze)
     public void jedzDo(Pozycja nowyCel)
     {
         this.cel = nowyCel;
@@ -98,6 +105,8 @@ public class Samochod extends Thread
     {
         Sprzeglo sprzegloAuta = skrzynia.getSprzeglo();
         sprzegloAuta.wcisnij();
+
+        //wymagany, bo zmniejszBieg()/zwiekszBieg() maja "throws Exception"
         try
         {
             while (skrzynia.getAktBieg() > SkrzyniaBiegow.LUZ)   // z biegu do przodu -> w dol do luzu
@@ -121,6 +130,7 @@ public class Samochod extends Thread
     }
 
 
+    //POWIADAMIA samochod
     public void zwiekszBieg() throws Exception
     {
         skrzynia.zwiekszBieg();   // gdy brak sprzegla -> wyjatek leci dalej do kontrolera
@@ -184,6 +194,7 @@ public class Samochod extends Thread
     public Silnik getSilnik() { return silnik; }
     public SkrzyniaBiegow getSkrzynia() { return skrzynia; }
 
+    //tekst widoczny w ComboBox
     @Override
     public String toString()
     {

@@ -9,6 +9,7 @@ public class PozycjaTest
     public void konstdom00()
     {
         Pozycja pozycja = new Pozycja();
+        // assertEquals(OCZEKIWANE, FAKTYCZNE, TOLERANCJA)
         assertEquals(0.0, pozycja.getX(), 0.0001);
         assertEquals(0.0, pozycja.getY(), 0.0001);
     }
@@ -32,7 +33,7 @@ public class PozycjaTest
     }
 
     @Test
-    public void przemiescprzykl()
+    public void przemiescZInnegoStartu()
     {
         Pozycja pozycja = new Pozycja(0, 1);
         pozycja.przemiesc(0.1, 10, new Pozycja(3, 5));

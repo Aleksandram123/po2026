@@ -26,8 +26,10 @@ import java.io.IOException;
 public class SamochodController implements SamochodListener
 {
 
+    // lista WSZYSTKICH samochodow, pokazywana w ComboBox
     private ObservableList<Samochod> samochody = FXCollections.observableArrayList();
 
+    // AKTUALNIE WYBRANY samochod
     private Samochod samochod;
 
     @FXML private TextField modelTextField;
@@ -85,10 +87,12 @@ public class SamochodController implements SamochodListener
         carComboBox.setItems(samochody);
 
 
+        //do wykonania, gdy coś się stanie
         carComboBox.setOnAction(event ->
                 ustawAktywny(carComboBox.getSelectionModel().getSelectedItem()));
 
 
+        //klikniecie na mapie, nowy cel jazdy
         mapaPane.setOnMouseClicked(event ->
         {
             if (samochod != null)
@@ -98,15 +102,17 @@ public class SamochodController implements SamochodListener
         });
 
 
+        //pierwsze auto jako aktywne
         carComboBox.getSelectionModel().selectFirst();
         ustawAktywny(carComboBox.getSelectionModel().getSelectedItem());
     }
 
 
+    // Wola ja SAMOCHOD po kazdej zmianie
     @Override
     public void update()
     {
-        Platform.runLater(() -> refresh());
+        Platform.runLater(() -> refresh()); //jak bedziesz mogl
     }
 
 
@@ -211,8 +217,9 @@ public class SamochodController implements SamochodListener
     private void onDodajNowyButton() throws IOException
     {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("dodaj-samochod-view.fxml"));
+        //  nowe, puste okno
         Stage stage = new Stage();
-        stage.setScene(new Scene(loader.load()));
+        stage.setScene(new Scene(loader.load())); // buduje zawartosc z FXML (i tworz DodajSamochodController)
         stage.setTitle("Dodaj nowy samochód");
         DodajSamochodController ctrl = loader.getController();
         ctrl.setMainController(this);   // nowe okno musi wiedziec, komu oddac samochod
@@ -222,7 +229,7 @@ public class SamochodController implements SamochodListener
 
     private void pokazBlad(String wiadomosc)
     {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
+        Alert alert = new Alert(Alert.AlertType.ERROR); //// okienko z czerwonym "X"
         alert.setTitle("Błąd");
         alert.setHeaderText(null);
         alert.setContentText(wiadomosc);
